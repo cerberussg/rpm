@@ -11,6 +11,7 @@
           <th>Admin</th>
           <th>Posts</th>
           <th>Comments</th>
+          <th>Last Login</th>
           <th>Created</th>
           <th>Actions</th>
         </tr>
@@ -26,6 +27,13 @@
             </td>
             <td><%= user.posts.count %></td>
             <td><%= user.comments.count %></td>
+            <td>
+              <% if user.sessions.any? %>
+                <%= user.sessions.order(created_at: :desc).first.created_at.strftime("%b %d, %Y") %>
+              <% else %>
+                <span style="color: #999;">Never</span>
+              <% end %>
+            </td>
             <td><%= user.created_at.strftime("%b %d, %Y") %></td>
             <td>
               <% if user != Current.user %>

@@ -4,7 +4,7 @@ class Admin::UsersController < ApplicationController
   before_action :prevent_self_deletion, only: [:destroy]
 
   def index
-    @users = User.all.order(created_at: :desc)
+    @users = User.includes(:sessions).all.order(created_at: :desc)
   end
 
   def destroy
