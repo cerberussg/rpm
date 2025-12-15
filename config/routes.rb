@@ -18,7 +18,7 @@ Rails.application.routes.draw do
     root "dashboard#index"
     resources :posts
     resources :categories
-    resources :users, only: [:index]
+    resources :users, only: [:index, :destroy]
   end
 
   # Health check
